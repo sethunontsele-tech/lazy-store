@@ -1,0 +1,7 @@
+{
+  "name": "lazy store",
+  "description": "A platform to support Sethu's work through PayPal donations, featuring an AI assistant with voice capabilities.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

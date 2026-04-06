@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "donations": {
+      "title": "Donation",
+      "description": "A record of a donation intent or completion.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The UID of the user who donated."
+        },
+        "userName": {
+          "type": "string",
+          "description": "The name of the donor."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount donated."
+        },
+        "currency": {
+          "type": "string",
+          "description": "The currency of the donation."
+        },
+        "message": {
+          "type": "string",
+          "description": "A message from the donor."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the donation record was created."
+        }
+      },
+      "required": ["userId", "amount", "timestamp"]
+    },
+    "users": {
+      "title": "User",
+      "description": "User profile information.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string"
+        },
+        "displayName": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "photoURL": {
+          "type": "string"
+        }
+      },
+      "required": ["uid", "email"]
+    }
+  },
+  "firestore": {
+    "donations/{donationId}": {
+      "schema": "donations",
+      "description": "Collection of all donations."
+    },
+    "users/{userId}": {
+      "schema": "users",
+      "description": "User profiles."
+    }
+  }
+}
